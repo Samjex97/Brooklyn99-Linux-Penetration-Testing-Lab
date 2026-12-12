@@ -1,3 +1,4 @@
+
 <div align="center">
 
   <img src="https://img.shields.io/badge/TRYHACKME-BROOKLYN99-red?style=for-the-badge&logo=tryhackme&logoColor=white" alt="TryHackMe">
@@ -6,12 +7,9 @@
   <img src="https://img.shields.io/badge/PLATFORM-LINUX-orange?style=for-the-badge&logo=linux&logoColor=white" alt="Linux">
 
   <h1>🔐 Brooklyn99 — Penetration Testing Lab</h1>
-
   <h3>Linux Enumeration · Initial Access · Privilege Escalation</h3>
 
-  <p>
-    <i>A practical penetration testing exercise completed as part of the Ironhack Cybersecurity Bootcamp.</i>
-  </p>
+  <p><i>A practical penetration testing exercise completed as part of the Ironhack Cybersecurity Bootcamp.</i></p>
 
 </div>
 
@@ -25,7 +23,7 @@ The objective was to identify exposed services, enumerate potential attack vecto
 
 The assessment followed a structured methodology, moving from reconnaissance and enumeration to exploitation analysis and security recommendations.
 
-> ⚠️ **Educational disclaimer**
+> ⚠️ **Educational Disclaimer**
 >
 > This project was conducted exclusively in an authorized TryHackMe lab environment for educational purposes. Sensitive information, credentials, flags, and direct exploitation instructions have intentionally been excluded.
 
@@ -68,16 +66,16 @@ The main objectives of this assessment were:
 
 | Tool | Purpose |
 |:---|:---|
-| <img src="https://cdn.simpleicons.org/linux/FCC624" width="18"> Linux | Operating system and command-line environment |
-| Nmap | Network discovery and port scanning |
-| Gobuster | Web directory enumeration |
-| FTP | File transfer service enumeration |
-| Hydra | Authentication security assessment |
-| SSH | Remote access analysis |
-| LinPEAS / manual enumeration | Privilege escalation investigation |
-| ExifTool | Image metadata inspection |
-| Steghide | Steganography investigation |
-| Stegseek / Stegcracker | Steganographic data analysis |
+| 🐧 Linux | Operating system and command-line environment |
+| 🔎 Nmap | Network discovery and port scanning |
+| 🌐 Gobuster | Web directory enumeration |
+| 📂 FTP | File transfer service enumeration |
+| 🔐 Hydra | Authentication security assessment |
+| 🖥️ SSH | Remote access analysis |
+| ⚙️ Manual Enumeration | Privilege escalation investigation |
+| 🖼️ ExifTool | Image metadata inspection |
+| 🔏 Steghide | Steganography investigation |
+| 🔍 Stegseek / Stegcracker | Steganographic data analysis |
 
 ---
 
@@ -93,7 +91,7 @@ A network scan revealed three relevant services:
 | 22 | SSH | OpenSSH 7.6p1 |
 | 80 | HTTP | Apache 2.4.29 |
 
-### Initial observations
+### Initial Observations
 
 - FTP was accessible and allowed anonymous connections.
 - SSH was exposed for remote authentication.
@@ -101,8 +99,10 @@ A network scan revealed three relevant services:
 
 These services provided the starting point for further enumeration.
 
+### 📷 Nmap Scan Results
+
 <p align="center">
-  <img src="images/01-nmap-scan.png" width="85%" alt="Nmap scan results">
+  <img src="./01-nmap-scan.png" width="90%" alt="Nmap scan results">
   <br>
   <em>Figure 1 — Network service discovery.</em>
 </p>
@@ -125,8 +125,10 @@ Directory enumeration was performed to investigate additional web resources. No 
 - Potential information disclosure through HTML comments.
 - A reference suggesting possible steganographic content.
 
+### 📷 Website Enumeration
+
 <p align="center">
-  <img src="images/02-web-enumeration.png" width="85%" alt="Website enumeration">
+  <img src="./02-web-enumeration.png" width="90%" alt="Website enumeration">
   <br>
   <em>Figure 2 — Web application inspection.</em>
 </p>
@@ -141,14 +143,16 @@ An accessible text file was discovered containing an internal message intended f
 
 The message revealed a username and suggested that the associated password might be weak.
 
-### Security implications
+### Security Implications
 
 Anonymous FTP access exposed internal information that should not have been publicly accessible.
 
 This information disclosure provided a useful lead for the subsequent authentication assessment.
 
+### 📷 FTP Enumeration
+
 <p align="center">
-  <img src="images/03-ftp-enumeration.png" width="85%" alt="FTP enumeration">
+  <img src="./03-ftp-enumeration.png" width="90%" alt="FTP enumeration">
   <br>
   <em>Figure 3 — FTP service investigation.</em>
 </p>
@@ -163,7 +167,7 @@ The investigation identified weak credentials associated with the discovered use
 
 Successful authentication provided an initial foothold in the target Linux environment.
 
-### Post-access enumeration
+### Post-Access Enumeration
 
 After obtaining access, the following areas were investigated:
 
@@ -175,8 +179,10 @@ After obtaining access, the following areas were investigated:
 
 The initial foothold demonstrated how weak authentication combined with exposed information can compromise a remote account.
 
+### 📷 Initial Access
+
 <p align="center">
-  <img src="images/04-initial-access.png" width="85%" alt="Initial access">
+  <img src="./04-initial-access.png" width="90%" alt="Initial access">
   <br>
   <em>Figure 4 — Initial access and user enumeration.</em>
 </p>
@@ -191,7 +197,7 @@ A significant security misconfiguration was identified in the sudo configuration
 
 The user was permitted to execute the `less` utility with elevated privileges without requiring a password.
 
-### Why is this dangerous?
+### Why Is This Dangerous?
 
 Although `less` is normally a legitimate file-viewing utility, interactive programs can sometimes provide access to functionality beyond their intended purpose.
 
@@ -199,12 +205,14 @@ When such programs are granted unrestricted elevated privileges, they may introd
 
 The investigation confirmed that this configuration could be abused to obtain root-level access.
 
-<blockquote>
-  <strong>Key finding:</strong> Granting unrestricted sudo privileges to interactive utilities can undermine the Linux privilege separation model.
-</blockquote>
+> 🚨 **Key Finding**
+>
+> Granting unrestricted sudo privileges to interactive utilities can undermine the Linux privilege separation model.
+
+### 📷 Privilege Escalation Investigation
 
 <p align="center">
-  <img src="images/05-privilege-escalation.png" width="85%" alt="Privilege escalation investigation">
+  <img src="./05-privilege-escalation.png" width="90%" alt="Privilege escalation investigation">
   <br>
   <em>Figure 5 — Sudo permission analysis.</em>
 </p>
@@ -221,16 +229,20 @@ Tools such as ExifTool, Steghide, Stegseek, and Stegcracker were used to investi
 
 The investigation indicated that the image contained concealed data that could expose additional sensitive information.
 
-### Why does this matter?
+### Why Does This Matter?
 
 Steganography can be used to conceal information inside ordinary-looking files.
 
 When publicly accessible media files contain sensitive information, they can become an additional attack surface.
 
-> ℹ️ This was an alternative investigation path, documented separately from the primary FTP-to-SSH-to-root attack chain.
+> ℹ️ **Alternative Investigation**
+>
+> This was a separate investigation path, documented independently from the primary FTP → SSH → privilege escalation attack chain.
+
+### 📷 Steganography Investigation
 
 <p align="center">
-  <img src="images/06-steganography.png" width="85%" alt="Steganography investigation">
+  <img src="./06-steganography.png" width="90%" alt="Steganography investigation">
   <br>
   <em>Figure 6 — Image metadata and steganography analysis.</em>
 </p>
@@ -243,12 +255,12 @@ The assessment identified several weaknesses that could contribute to system com
 
 | ID | Finding | Risk |
 |:---:|:---|:---:|
-| F-01 | Anonymous FTP access enabled | High |
-| F-02 | Internal information exposed through FTP | Medium |
-| F-03 | Weak SSH authentication | High |
-| F-04 | Insufficient protection against password guessing | High |
-| F-05 | Excessive sudo permissions for an interactive utility | Critical |
-| F-06 | Potential sensitive information concealed in a public image | Medium |
+| F-01 | Anonymous FTP access enabled | 🔴 High |
+| F-02 | Internal information exposed through FTP | 🟠 Medium |
+| F-03 | Weak SSH authentication | 🔴 High |
+| F-04 | Insufficient protection against password guessing | 🔴 High |
+| F-05 | Excessive sudo permissions for an interactive utility | 🔴 Critical |
+| F-06 | Potential sensitive information concealed in a public image | 🟠 Medium |
 
 <sub>Risk levels are indicative assessments for this educational lab and are not formal CVSS scores.</sub>
 
@@ -258,14 +270,14 @@ The assessment identified several weaknesses that could contribute to system com
 
 The following measures would help reduce the attack surface and prevent similar issues.
 
-### FTP Security
+### 📂 FTP Security
 
 - Disable anonymous FTP access unless explicitly required.
 - Restrict access to authorized users.
 - Avoid storing internal notes or sensitive files in public directories.
 - Monitor FTP authentication and access logs.
 
-### SSH Security
+### 🔐 SSH Security
 
 - Enforce strong, unique passwords.
 - Prefer SSH key-based authentication.
@@ -273,7 +285,7 @@ The following measures would help reduce the attack surface and prevent similar 
 - Implement rate limiting and tools such as Fail2Ban.
 - Disable unnecessary remote accounts.
 
-### Linux Privilege Management
+### ⚙️ Linux Privilege Management
 
 - Follow the principle of least privilege.
 - Review sudo permissions regularly.
@@ -281,7 +293,7 @@ The following measures would help reduce the attack surface and prevent similar 
 - Monitor privileged command execution.
 - Restrict access to sensitive system files.
 
-### Web Server and File Security
+### 🌐 Web Server and File Security
 
 - Review publicly accessible files.
 - Remove sensitive information from HTML comments and metadata.
@@ -293,17 +305,65 @@ The following measures would help reduce the attack surface and prevent similar 
 
 ## 📸 Screenshots
 
-The following directory structure can be used to organize the evidence collected during the assessment.
+All screenshots are stored in the root directory of this repository.
 
-```text
-Brooklyn99/
-│
-├── README.md
-│
-└── images/
-    ├── 01-nmap-scan.png
-    ├── 02-web-enumeration.png
-    ├── 03-ftp-enumeration.png
-    ├── 04-initial-access.png
-    ├── 05-privilege-escalation.png
-    └── 06-steganography.png
+| Screenshot | Description |
+|:---|:---|
+| `01-nmap-scan.png` | Network service discovery |
+| `02-web-enumeration.png` | Website inspection |
+| `03-ftp-enumeration.png` | FTP investigation |
+| `04-initial-access.png` | Initial access |
+| `05-privilege-escalation.png` | Sudo permission analysis |
+| `06-steganography.png` | Steganography investigation |
+
+---
+
+## 🧠 Key Takeaways
+
+This lab demonstrated how multiple seemingly small security weaknesses can be combined to compromise a Linux environment.
+
+The most important lessons learned were:
+
+- Network enumeration is essential for understanding the attack surface.
+- Anonymous services can expose valuable internal information.
+- Weak credentials can undermine otherwise secure remote services.
+- Sudo misconfigurations can create serious privilege escalation risks.
+- Publicly accessible media files should not be assumed to be harmless.
+- Effective security requires both technical controls and regular configuration reviews.
+
+The exercise reinforced the importance of a structured penetration testing methodology, from reconnaissance through post-exploitation analysis and remediation.
+
+---
+
+## 👥 Team Contributions
+
+This assessment was completed collaboratively as part of the Ironhack Cybersecurity Bootcamp.
+
+| Team Member | Main Contribution |
+|:---|:---|
+| Sam | Reconnaissance and web enumeration |
+| Sander | FTP investigation and initial access assessment |
+| Thomas | Privilege escalation analysis and security recommendations |
+
+All team members contributed to the overall investigation, documentation, and presentation.
+
+---
+
+<div align="center">
+
+## 🏁 Project Completed
+
+### Brooklyn99 — TryHackMe
+
+<i>Learn. Enumerate. Exploit. Secure.</i>
+
+<br>
+
+<img src="https://img.shields.io/badge/CYBERSECURITY-HANDS--ON-red?style=for-the-badge">
+<img src="https://img.shields.io/badge/IRONHACK-PROJECT-black?style=for-the-badge">
+
+<br><br>
+
+**Thanks for visiting this repository!**
+
+</div>
